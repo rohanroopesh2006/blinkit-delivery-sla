@@ -42,6 +42,15 @@ The dataset contains operational information used to analyse delivery times, del
 
 **Note:** The dataset is synthetic and is intended for analytical and educational purposes. Its findings should not be interpreted as verified measurements of actual Blinkit operations.
 
+### Dataset Fingerprint
+
+The following fingerprint values identify the generated raw dataset
+and help verify that the expected dataset was used.
+
+orders_raw.csv rows = 9060
+sum of items = 37016
+sum of store_id = 59229
+
 ## Project Methodology
 
 The analysis follows a four-stage workflow.
@@ -57,7 +66,7 @@ The analysis follows a four-stage workflow.
 
 - Compared delivery performance across cities, operational clusters, time bands and product categories.
 - Identified the three lowest-performing eligible operational cells.
-- Conducted statistical hypothesis tests to investigate differences in delivery performance. Only operational cells containing at least 150 orders were considered.
+- Conducted statistical hypothesis tests to investigate differences in delivery performance.
 - Only operational cells containing at least 150 orders were considered for this comparison.
 
 ### Part C — Statistical Modelling and Improvement Prioritisation
@@ -91,9 +100,6 @@ blinkit-delivery-sla/
 │   ├── part_b.py
 │   └── part_c.py
 │
-├── data/
-│   └── orders_raw.csv
-│
 ├── docs/
 │   ├── chart_spec.md
 │   ├── data_dictionary.md
@@ -126,25 +132,12 @@ blinkit-delivery-sla/
 |---|---|
 | `agent/` | RAPID specification, grounding information and evaluation records. |
 | `code/` | Python scripts for Parts A, B and C. |
-| `data/` | Raw delivery-order dataset. |
 | `docs/` | Project documentation, findings, chart specifications and executive memo. |
 | `outputs/` | Results, analytical tables and dataset fingerprint. |
 | `generate_data.py` | Dataset generation script. |
 | `helpers.py` | Shared project helper functions. |
 | `requirements.txt` | Python dependencies. |
 
-### Directory Description
-
-| Directory / File | Purpose |
-|---|---|
-| `agent/` | RAPID specification, grounding information and evaluation records. |
-| `code/` | Project analysis scripts. |
-| `data/` | Raw delivery-order dataset. |
-| `docs/` | Chart specifications and executive memo. |
-| `outputs/` | Results generated during Parts A, B and C. |
-| `generate_data.py` | Dataset generation script. |
-| `helpers.py` | Shared project helper functions. |
-| `requirements.txt` | Python dependencies. |
 
 ## Key Findings
 
@@ -283,9 +276,24 @@ This generates the synthetic delivery-order dataset using a fixed random seed an
 
 ### 5. Run the Analysis
 
-The analysis scripts are organised inside the `code/` directory. Execute the relevant scripts in the order of Parts A, B and C.
+Run all scripts from the repository root in the following order:
 
-Refer to the project files and their documentation for the specific execution sequence.
+```bash
+python code/part_a.py
+python code/part_b.py
+python code/part_c.py
+```
+
+## AI Assistance Disclosure
+
+AI assistance was used during the development of this project
+to support code drafting, debugging and technical explanations.
+
+This included assistance with data preparation, exploratory
+analysis, statistical modelling and project documentation.
+
+The project author reviewed the implementation, examined
+the results and interpreted the findings.
 
 ## Project Status
 

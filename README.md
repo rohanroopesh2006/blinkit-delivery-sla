@@ -238,7 +238,7 @@ Further validation using actual operational data would be necessary before imple
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/rohanroopesh2006/blinkit-delivery-sla.git
 cd blinkit-delivery-sla
 ```
 
